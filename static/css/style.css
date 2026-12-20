@@ -1,0 +1,1038 @@
+/* =========================================================
+   MEDICAL CAMP REGISTRATION PORTAL
+   Level 5 - Improved UI and Responsive Stylesheet
+========================================================= */
+
+/* 1. DESIGN TOKENS & RESET */
+:root {
+    --primary: #087f8c;
+    --primary-dark: #075e68;
+    --primary-deep: #064b54;
+    --secondary: #e8f6f6;
+    --dark: #172d36;
+    --text: #53646c;
+    --muted: #71838a;
+    --white: #ffffff;
+    --light: #f5f9fa;
+    --border: #dce8eb;
+    --success: #187443;
+    --success-bg: #eaf8f0;
+    --danger: #a12626;
+    --danger-bg: #fff0f0;
+    --shadow-sm: 0 3px 12px rgba(23, 45, 54, 0.06);
+    --shadow: 0 10px 30px rgba(23, 45, 54, 0.09);
+    --shadow-lg: 0 18px 45px rgba(23, 45, 54, 0.13);
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --transition: 180ms ease;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-width: 320px;
+    font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a,
+input,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(8, 127, 140, 0.28);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(92%, 1180px);
+    margin-inline: auto;
+}
+
+.section-padding {
+    padding: 84px 0;
+}
+
+/* 2. HEADER & NAVIGATION */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(220, 232, 235, 0.8);
+    box-shadow: 0 3px 16px rgba(0, 0, 0, 0.035);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    position: relative;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--primary), #20a5a7);
+    box-shadow: 0 5px 12px rgba(8, 127, 140, 0.2);
+}
+
+.logo-highlight {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 32px);
+    list-style: none;
+}
+
+.nav-links a {
+    display: inline-block;
+    padding: 10px 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+    transition: color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-links a.active {
+    position: relative;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--dark);
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.menu-toggle:hover {
+    background: var(--secondary);
+    border-color: #b9d9dc;
+}
+
+/* 3. BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 22px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    transition: transform var(--transition), background var(--transition),
+                color var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    color: var(--white);
+    background: linear-gradient(135deg, var(--primary), #0995a0);
+    box-shadow: 0 5px 13px rgba(8, 127, 140, 0.16);
+}
+
+.btn-primary:hover {
+    color: var(--white);
+    background: var(--primary-dark);
+    box-shadow: 0 7px 18px rgba(8, 127, 140, 0.22);
+}
+
+.btn-outline {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    color: var(--white);
+    background: var(--primary);
+}
+
+.btn-light {
+    color: var(--primary);
+    background: var(--white);
+}
+
+.btn-light:hover {
+    color: var(--primary-dark);
+    background: #f0fbfb;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 4. HOMEPAGE HERO */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(65px, 8vw, 108px) 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(177, 231, 227, 0.55), transparent 30%),
+        linear-gradient(120deg, #e9f8f8 0%, #f7fbfb 58%, #eef8f8 100%);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    align-items: center;
+    gap: clamp(35px, 5vw, 65px);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 720px;
+    margin-bottom: 20px;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 850;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-text > p {
+    max-width: 590px;
+    margin-bottom: 28px;
+    color: var(--text);
+    font-size: clamp(15px, 1.5vw, 17px);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.hero-visual {
+    min-height: 330px;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 28px;
+    background: linear-gradient(145deg, #087f8c, #b1e7e3);
+    box-shadow: var(--shadow-lg);
+}
+
+.medical-symbol {
+    color: var(--white);
+    font-size: clamp(76px, 9vw, 100px);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.hero-card {
+    width: min(82%, 320px);
+    padding: 19px 23px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.hero-card h3 {
+    margin: 5px 0;
+    font-size: 17px;
+}
+
+.hero-card p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.card-icon {
+    color: var(--primary);
+    font-size: 30px;
+}
+
+/* 5. SECTION HEADINGS & CONTENT */
+.section-heading {
+    width: min(100%, 680px);
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 12px;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+}
+
+.section-heading p {
+    color: var(--text);
+}
+
+.about-content,
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.about-card,
+.contact-card {
+    height: 100%;
+    padding: 30px 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition),
+                border-color var(--transition);
+}
+
+.about-card:hover,
+.contact-card:hover,
+.camp-card:hover {
+    transform: translateY(-5px);
+    border-color: #c6e1e3;
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: var(--primary);
+    font-size: 35px;
+}
+
+.about-card h3,
+.contact-card h3 {
+    margin-bottom: 9px;
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.about-card p,
+.contact-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* 6. CALL TO ACTION */
+.cta-section {
+    padding: 64px 0;
+    color: var(--white);
+    background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+    text-align: center;
+}
+
+.cta-content h2 {
+    margin-bottom: 12px;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.25;
+}
+
+.cta-content p {
+    max-width: 650px;
+    margin: 0 auto 24px;
+    opacity: 0.92;
+}
+
+/* 7. INNER PAGE BANNER */
+.page-banner,
+.page-heading {
+    padding: clamp(42px, 6vw, 68px) 20px;
+    background: linear-gradient(120deg, var(--secondary), #f6fbfb);
+    text-align: center;
+}
+
+.page-banner h1,
+.page-heading h1 {
+    margin-bottom: 9px;
+    font-size: clamp(29px, 4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+}
+
+.page-banner p,
+.page-heading > p:last-child {
+    color: var(--text);
+}
+
+/* 8. MEDICAL CAMP LISTINGS */
+.camp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.camp-card {
+    min-width: 0;
+    padding: 29px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition),
+                border-color var(--transition);
+}
+
+.camp-icon {
+    margin-bottom: 15px;
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+.camp-category {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 13px;
+    border-radius: 30px;
+    color: var(--primary);
+    background: var(--secondary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.camp-card h3 {
+    margin: 17px 0 10px;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.camp-card > p {
+    margin-bottom: 19px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.camp-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #edf2f3;
+    border-radius: 10px;
+    background: var(--light);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.camp-info p + p {
+    margin-top: 7px;
+}
+
+.camp-card .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.text-link {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.text-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* 9. REGISTRATION FORM */
+.registration-box,
+.registration-section {
+    width: min(100% - 30px, 650px);
+    margin: 38px auto 70px;
+    padding: clamp(22px, 4vw, 36px);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbdadd;
+    border-radius: 9px;
+    color: var(--dark);
+    background: #fbfdfd;
+    font-size: 15px;
+    transition: border-color var(--transition), box-shadow var(--transition),
+                background var(--transition);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #91a0a5;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(8, 127, 140, 0.1);
+}
+
+.registration-form .btn {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    font-size: 15px;
+}
+
+.success-message {
+    padding: 23px;
+    border: 1px solid #b7e4c7;
+    border-radius: 12px;
+    color: var(--success);
+    background: var(--success-bg);
+    text-align: center;
+}
+
+.success-message h2 {
+    margin-bottom: 6px;
+    color: var(--success);
+}
+
+.error-message {
+    margin-bottom: 18px;
+    padding: 13px 15px;
+    border: 1px solid #efbcbc;
+    border-radius: 9px;
+    color: var(--danger);
+    background: var(--danger-bg);
+}
+
+/* 10. CONTACT PAGE */
+.contact-grid {
+    margin-top: 22px;
+}
+
+.contact-card {
+    overflow-wrap: anywhere;
+}
+
+/* 11. ADMIN DASHBOARD */
+.admin-section {
+    width: min(100% - 30px, 1200px);
+    margin: 38px auto 70px;
+    padding: clamp(18px, 3vw, 30px);
+}
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-header h2 {
+    color: var(--dark);
+    font-size: clamp(21px, 2.5vw, 27px);
+}
+
+.participant-count {
+    margin-bottom: 18px;
+    color: var(--text);
+}
+
+.participant-count strong {
+    color: var(--primary);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    -webkit-overflow-scrolling: touch;
+}
+
+.participant-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+.participant-table th,
+.participant-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+.participant-table th {
+    color: var(--primary-dark);
+    background: var(--secondary);
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.participant-table td {
+    color: var(--text);
+}
+
+.participant-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.participant-table tbody tr:hover {
+    background: #f7fbfb;
+}
+
+.empty-state {
+    padding: 35px 20px;
+    border: 1px dashed #cbdadd;
+    border-radius: 12px;
+    background: var(--light);
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin-bottom: 5px;
+}
+
+.empty-state p {
+    color: var(--text);
+}
+
+/* 12. FOOTER */
+.footer {
+    padding-top: 52px;
+    color: var(--white);
+    background: #132b34;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr);
+    gap: 40px;
+    padding-bottom: 38px;
+}
+
+.footer-logo {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.footer-content p {
+    max-width: 370px;
+    margin-top: 13px;
+    color: #bdcbd0;
+    font-size: 14px;
+}
+
+.footer-content h3 {
+    margin-bottom: 13px;
+    font-size: 17px;
+}
+
+.footer-content > div:last-child a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 8px;
+    color: #bdcbd0;
+    font-size: 14px;
+    transition: color var(--transition);
+}
+
+.footer-content a:hover {
+    color: #70d8d1;
+}
+
+.copyright {
+    padding: 17px;
+    border-top: 1px solid #31474e;
+    color: #bdcbd0;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 13. 404 PAGE */
+.error-section {
+    padding: 90px 15px;
+    text-align: center;
+}
+
+.error-section h1 {
+    color: var(--primary);
+    font-size: clamp(65px, 12vw, 100px);
+    line-height: 1.1;
+}
+
+.error-section h2 {
+    margin-bottom: 10px;
+}
+
+.error-section p {
+    margin-bottom: 24px;
+    color: var(--text);
+}
+
+/* 14. TABLET & MOBILE NAVIGATION */
+@media (max-width: 768px) {
+    .navbar {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: grid;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        z-index: 1001;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        width: 100%;
+        padding: 13px 20px 18px;
+        border: 1px solid var(--border);
+        border-top: 0;
+        border-radius: 0 0 13px 13px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links li,
+    .nav-links a {
+        display: block;
+        width: 100%;
+    }
+
+    .nav-links a {
+        padding: 10px 4px;
+        font-size: 15px;
+    }
+
+    .nav-links a.active::after {
+        display: none;
+    }
+
+    .hero {
+        padding: 62px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .hero-visual {
+        width: min(100%, 520px);
+        min-height: 255px;
+        margin-inline: auto;
+    }
+
+    .about-content,
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .camp-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 15. SMALL MOBILE */
+@media (max-width: 520px) {
+    .container {
+        width: 92%;
+    }
+
+    .logo {
+        gap: 8px;
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+    }
+
+    .hero {
+        padding: 52px 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 9vw, 40px);
+        letter-spacing: -1px;
+    }
+
+    .hero-text > p {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 230px;
+        border-radius: 20px;
+    }
+
+    .hero-card {
+        width: 88%;
+        padding: 16px 18px;
+    }
+
+    .about-content,
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .page-banner,
+    .page-heading {
+        padding: 40px 15px;
+    }
+
+    .camp-card {
+        padding: 22px;
+    }
+
+    .camp-card h3 {
+        font-size: 19px;
+    }
+
+    .registration-box,
+    .registration-section {
+        width: calc(100% - 28px);
+        margin: 24px auto 45px;
+        padding: 20px;
+        border-radius: 13px;
+    }
+
+    .admin-section {
+        width: calc(100% - 20px);
+        margin: 22px auto 45px;
+        padding: 12px;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-header .btn {
+        width: 100%;
+    }
+
+    .participant-table th,
+    .participant-table td {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+
+    .footer {
+        padding-top: 40px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-bottom: 28px;
+    }
+
+    .error-section {
+        padding: 65px 15px;
+    }
+}
+
+/* 16. REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+.camp-card {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.camp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(20, 50, 55, 0.10);
+}
+
+.camp-card .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}

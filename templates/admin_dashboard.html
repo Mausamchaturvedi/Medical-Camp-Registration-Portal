@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | MedCamp Portal{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">ADMINISTRATION</p>
+    <h1>Admin Dashboard</h1>
+    <p>View all registered medical camp participants.</p>
+</section>
+
+<section class="admin-section">
+
+    <div class="admin-header">
+        <h2>Registered Participants</h2>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="btn btn-primary">
+            Logout
+        </a>
+    </div>
+
+    <p class="participant-count">
+        Total Registrations:
+        <strong>{{ participants|length }}</strong>
+    </p>
+
+    {% if participants %}
+
+    <div class="table-container">
+        <table class="participant-table">
+
+            <thead>
+                <tr>
+                    <th>S.No.</th>
+                    <th>Participant Name</th>
+                    <th>Age</th>
+                    <th>Contact Number</th>
+                    <th>Selected Camp</th>
+                    <th>Registration Date &amp; Time (IST)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for participant in participants %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ participant.name }}</td>
+                    <td>{{ participant.age }}</td>
+                    <td>{{ participant.contact }}</td>
+                    <td>{{ participant.camp }}</td>
+                    <td>{{ participant.registered_at }}</td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No Registrations Yet</h3>
+        <p>Participant registrations will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

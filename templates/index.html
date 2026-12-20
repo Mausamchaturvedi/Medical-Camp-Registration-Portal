@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Medical Camp Registration Portal{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">COMMUNITY HEALTHCARE INITIATIVE</span>
+
+            <h1>
+                Better Healthcare,
+                <span>Healthier Communities.</span>
+            </h1>
+
+            <p>
+                Discover medical camps, access healthcare services,
+                and participate in community wellness initiatives.
+                Our portal makes finding and registering for medical
+                camps simple and convenient.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('camps') }}"
+                   class="btn btn-primary">
+                    Explore Medical Camps →
+                </a>
+
+                <a href="{{ url_for('registration') }}"
+                   class="btn btn-outline">
+                    Register Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="medical-symbol">✚</div>
+
+            <div class="hero-card">
+                <span class="card-icon">♡</span>
+                <h3>Your Health Matters</h3>
+                <p>Healthcare awareness starts with you.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">ABOUT THE PORTAL</span>
+            <h2>Healthcare Made More Accessible</h2>
+            <p>
+                A simple platform designed to connect people
+                with medical camp opportunities.
+            </p>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-card">
+                <span class="feature-icon">🏥</span>
+                <h3>Discover Medical Camps</h3>
+                <p>
+                    View available medical camps along with
+                    their dates, locations and other information.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <span class="feature-icon">📋</span>
+                <h3>Easy Registration</h3>
+                <p>
+                    Register for available medical camps through
+                    a simple and convenient process.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <span class="feature-icon">🤝</span>
+                <h3>Community Wellness</h3>
+                <p>
+                    Encourage healthcare awareness and
+                    participation in community initiatives.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta-section">
+
+    <div class="container cta-content">
+
+        <h2>Take a Step Towards Better Health</h2>
+
+        <p>
+            Explore upcoming medical camps and discover
+            opportunities to participate.
+        </p>
+
+        <a href="{{ url_for('camps') }}" class="btn btn-light">
+            View Available Camps →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

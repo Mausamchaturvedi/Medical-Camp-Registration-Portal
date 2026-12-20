@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | MedCamp Portal{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">ADMINISTRATION</p>
+    <h1>Admin Login</h1>
+    <p>Sign in to view medical camp registrations.</p>
+</section>
+
+<section class="registration-section">
+
+    {% if error %}
+        <div class="error-message" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('admin_login') }}"
+          class="registration-form">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter admin username"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter admin password"
+                required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Login
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

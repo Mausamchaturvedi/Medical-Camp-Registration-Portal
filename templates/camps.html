@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Medical Camp Details | MedCamp Portal{% endblock %}
+
+{% block content %}
+
+<!-- Page Banner -->
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">COMMUNITY HEALTHCARE</span>
+        <h1>Explore Medical Camps</h1>
+        <p>
+            Discover healthcare initiatives and find a medical
+            camp that meets your needs.
+        </p>
+    </div>
+</section>
+
+<!-- Medical Camp Listings -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Available Medical Camps</h2>
+            <p>
+                Browse our sample medical camp listings and
+                explore the healthcare services offered.
+            </p>
+        </div>
+
+        <div class="camp-grid">
+
+            <!-- Camp 1 -->
+            <article class="camp-card">
+                <div class="camp-icon">🩺</div>
+                <span class="camp-category">General Health</span>
+
+                <h3>Community Health Checkup Camp</h3>
+
+                <p>
+                    A demonstration listing for general health
+                    checkups and basic health consultations.
+                </p>
+
+                <div class="camp-info">
+                    <p><strong>Date:</strong> 15 January 2027</p>
+                    <p><strong>Location:</strong> Moradabad, Uttar Pradesh</p>
+                </div>
+
+                <a href="{{ url_for('registration') }}"
+                   class="btn btn-primary">
+                    Register Now →
+                </a>
+            </article>
+
+            <!-- Camp 2 -->
+            <article class="camp-card">
+                <div class="camp-icon">❤️</div>
+                <span class="camp-category">Heart Health</span>
+
+                <h3>Heart Health Awareness Camp</h3>
+
+                <p>
+                    A demonstration listing focused on heart
+                    health awareness and preventive care.
+                </p>
+
+                <div class="camp-info">
+                    <p><strong>Date:</strong> 20 January 2027</p>
+                    <p><strong>Location:</strong> New Delhi, India</p>
+                </div>
+
+                <a href="{{ url_for('registration') }}"
+                   class="btn btn-primary">
+                    Register Now →
+                </a>
+            </article>
+
+            <!-- Camp 3 -->
+            <article class="camp-card">
+                <div class="camp-icon">👁️</div>
+                <span class="camp-category">Eye Care</span>
+
+                <h3>Free Eye Checkup Camp</h3>
+
+                <p>
+                    A demonstration listing for eye health
+                    awareness and vision screening.
+                </p>
+
+                <div class="camp-info">
+                    <p><strong>Date:</strong> 25 January 2027</p>
+                    <p><strong>Location:</strong> Chandigarh, India</p>
+                </div>
+
+                <a href="{{ url_for('registration') }}"
+                   class="btn btn-primary">
+                    Register Now →
+                </a>
+            </article>
+
+            <!-- Camp 4 -->
+            <article class="camp-card">
+                <div class="camp-icon">🦷</div>
+                <span class="camp-category">Dental Care</span>
+
+                <h3>Dental Awareness Camp</h3>
+
+                <p>
+                    A demonstration listing for dental hygiene
+                    education and oral health awareness.
+                </p>
+
+                <div class="camp-info">
+                    <p><strong>Date:</strong> 30 January 2027</p>
+                    <p><strong>Location:</strong> Lucknow, Uttar Pradesh</p>
+                </div>
+
+                <a href="{{ url_for('registration') }}"
+                   class="btn btn-primary">
+                    Register Now →
+                </a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
